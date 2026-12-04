@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manual de usuario del Sistema de Gestión Integral de la Fundación Regalando Sonrisas."
+    />
+    <title>Manual de usuario | Fundación Regalando Sonrisas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <div class="manual-shell">
+      <aside class="sidebar" aria-label="Índice del manual">
+        <a class="sidebar-brand" href="#portada">
+          <span class="eyebrow">Fundación Regalando Sonrisas</span>
+          <strong>Sistema de Gestión Integral</strong>
+        </a>
+        <p class="sidebar-title">Contenido</p>
+        <nav aria-label="Navegación del manual de usuario">
+          <ol class="toc">
+            <li><a href="#portada">Portada</a></li>
+            <li><a href="#introduccion">1. Introducción</a></li>
+            <li><a href="#requisitos">2. Requisitos</a></li>
+            <li><a href="#acceso">3. Acceso y cuentas</a></li>
+            <li><a href="#interfaz">4. Interfaz y navegación</a></li>
+            <li><a href="#panel">5. Panel de control</a></li>
+            <li><a href="#beneficiarios">6. Beneficiarios</a></li>
+            <li><a href="#donaciones">7. Donaciones</a></li>
+            <li><a href="#voluntarios">8. Voluntarios</a></li>
+            <li><a href="#actividades">9. Actividades</a></li>
+            <li><a href="#solicitudes">10. Solicitudes</a></li>
+            <li><a href="#documentos">11. Documentos</a></li>
+            <li><a href="#reportes">12. Reportes</a></li>
+            <li><a href="#perfil">13. Mi perfil</a></li>
+            <li><a href="#administracion">14. Administración</a></li>
+            <li><a href="#mensajes">15. Mensajes y errores</a></li>
+            <li><a href="#seguridad">16. Seguridad y cierre</a></li>
+            <li><a href="#preguntas">17. Preguntas frecuentes</a></li>
+            <li><a href="#capturas">18. Registro de capturas</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main class="manual" id="contenido">
+        <header class="cover" id="portada">
+          <div class="cover-content">
+            <span class="eyebrow">Manual de usuario</span>
+            <h1>Sistema de Gestión Integral</h1>
+            <p class="cover-subtitle">
+              Guía de acceso, navegación y uso de los procesos implementados en la plataforma
+              institucional.
+            </p>
+            <p class="cover-meta">
+              <span>Fundación Regalando Sonrisas</span>
+              <span>Quito, Ecuador</span>
+              <span>Versión documental 1.0</span>
+              <span>Preparado en diciembre de 2026</span>
+            </p>
+          </div>
+        </header>
+
+        <section class="chapter" id="introduccion">
+          <span class="chapter-kicker">Capítulo 1</span>
+          <h2>1. Introducción y propósito del manual</h2>
+          <p class="lead">
+            Este manual explica cómo ingresar al sistema, solicitar y mantener una cuenta, y
+            utilizar las pantallas disponibles de acuerdo con el perfil asignado.
+          </p>
+          <p>
+            El Sistema de Gestión Integral centraliza información institucional relacionada con
+            beneficiarios, donaciones y donantes, voluntarios, actividades, solicitudes,
+            documentos, reportes y administración de accesos. El proyecto también dispone de un
+            portal público con información de la Fundación, términos de uso y política de
+            privacidad.
+          </p>
+          <div class="callout warning">
+            <strong>Alcance real de los perfiles</strong>
+            Las cuentas aprobadas con rol <em>user</em> ingresan a <strong>Mi perfil</strong>.
+            Los módulos de gestión, el panel y la administración están reservados para cuentas
+            aprobadas con rol <strong>admin</strong>. Una opción puede aparecer en este manual y,
+            aun así, no estar disponible en el menú de un usuario normal.
+          </div>
+          <h3>1.1 Cómo leer este documento</h3>
+          <p>
+            Los procedimientos se organizan como preguntas prácticas: propósito, acceso,
+            información necesaria, pasos y resultado esperado. Las etiquetas
+            <span class="badge admin">Administrador</span> y
+            <span class="badge">Usuario autenticado</span> indican quién puede ejecutar cada
+            procedimiento.
+          </p>
+        </section>
+
+        <section class="chapter" id="requisitos">
+          <span class="chapter-kicker">Capítulo 2</span>
+          <h2>2. Requisitos para utilizar el sistema</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Acceso básico</h3>
+              <ul>
+                <li>Un navegador web moderno con JavaScript habilitado.</li>
+                <li>Conexión a Internet.</li>
+                <li>La dirección oficial o autorizada de la plataforma.</li>
+                <li>Un correo electrónico al que se pueda acceder para recuperación.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Acceso institucional</h3>
+              <ul>
+                <li>Cuenta registrada mediante el formulario del sistema.</li>
+                <li>Aprobación por parte de un administrador.</li>
+                <li>Rol adecuado para la tarea que se desea realizar.</li>
+                <li>Autorización de la Fundación para tratar la información consultada.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="callout">
+            <strong>Compatibilidad y visualización</strong>
+            La interfaz es web y adaptable a escritorio, tableta y móvil. La versión de navegador,
+            ajustes de accesibilidad y políticas de cada institución pueden influir en la
+            experiencia. El repositorio no establece una lista oficial de navegadores certificados.
+          </div>
+          <div class="callout danger">
+            <strong>Información reservada</strong>
+            Los módulos institucionales contienen datos personales y operativos. No comparta
+            capturas, exportaciones ni enlaces de sesión fuera de los canales autorizados.
+          </div>
+        </section>
+
+        <section class="chapter" id="acceso">
+          <span class="chapter-kicker">Capítulo 3</span>
+          <h2>3. Acceso, registro y recuperación</h2>
+
+          <h3>3.1 Crear una cuenta</h3>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Solicitar acceso al sistema.</dd>
+            <dt>Acceso</dt>
+            <dd>Portal público → opción de registro, o ruta <code>/register</code>.</dd>
+            <dt>Información</dt>
+            <dd>Nombre, correo, contraseña y aceptación de ambos documentos legales.</dd>
+            <dt>Resultado</dt>
+            <dd>Cuenta creada con estado pendiente y rol inicial de usuario.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Abra la página de registro desde el portal público.</li>
+            <li>Escriba su nombre, correo electrónico y una contraseña de al menos seis caracteres.</li>
+            <li>Revise los enlaces de términos de uso y política de privacidad.</li>
+            <li>Marque ambas casillas. Si falta alguna, el sistema no permite continuar.</li>
+            <li>Seleccione la acción de crear cuenta y espere la respuesta.</li>
+            <li>Si el registro es correcto, consulte la pantalla de estado pendiente.</li>
+          </ol>
+          <div class="callout">
+            <strong>Aceptaciones registradas</strong>
+            El sistema guarda evidencia de la aceptación legal y la versión vigente. Crear un
+            perfil nuevo con ambas casillas marcadas no concede aprobación administrativa.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-01</span>. Formulario de creación de cuenta.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+
+          <h3>3.2 Iniciar sesión</h3>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Autenticar una cuenta existente.</dd>
+            <dt>Acceso</dt>
+            <dd>Portal público → Iniciar sesión, o ruta <code>/login</code>.</dd>
+            <dt>Información</dt>
+            <dd>Correo y contraseña de la cuenta.</dd>
+            <dt>Resultado</dt>
+            <dd>Redirección al panel, perfil o pantalla de estado según cuenta y rol.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Ingrese el correo vinculado a la cuenta.</li>
+            <li>Ingrese la contraseña. Ambos campos son obligatorios.</li>
+            <li>Seleccione la acción de ingreso.</li>
+            <li>Si la cuenta todavía no ha sido aprobada, consulte el estado informado en la pantalla correspondiente.</li>
+            <li>Al ingresar con una cuenta administradora aprobada, se habilita el menú institucional.</li>
+          </ol>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-02</span>. Pantalla de inicio de sesión.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+
+          <h3>3.3 Recuperar la contraseña</h3>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Solicitar un correo para restablecer una contraseña olvidada.</dd>
+            <dt>Acceso</dt>
+            <dd>Desde la pantalla <code>/login</code>, seleccione la opción de recuperación.</dd>
+            <dt>Información</dt>
+            <dd>Correo asociado a la cuenta.</dd>
+            <dt>Resultado</dt>
+            <dd>Solicitud enviada al correo; el enlace permite continuar el restablecimiento en el flujo configurado para Firebase.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Seleccione la opción de recuperación en el inicio de sesión.</li>
+            <li>Escriba el correo con el que se registró y solicite el envío.</li>
+            <li>Revise la bandeja de entrada y la carpeta de correo no deseado.</li>
+            <li>Abra el enlace recibido y complete el proceso indicado.</li>
+          </ol>
+          <div class="callout warning">
+            <strong>Si no llega el mensaje</strong>
+            Verifique que escribió correctamente el correo y que el proveedor institucional tiene
+            configuradas las plantillas y dominios de Firebase. El manual no sustituye esos
+            ajustes externos.
+          </div>
+
+          <h3>3.4 Cuenta pendiente, rechazada o deshabilitada</h3>
+          <p>
+            La pantalla de estado explica que la cuenta no dispone aún de acceso completo. Una
+            cuenta registrada puede quedar pendiente; el administrador también puede rechazarla,
+            deshabilitarla o reactivarla. En estos casos, comuníquese por los canales institucionales
+            autorizados. No intente crear cuentas repetidas para evitar el control de acceso.
+          </p>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-03</span>. Pantalla de estado de acceso
+              pendiente o restringido. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="interfaz">
+          <span class="chapter-kicker">Capítulo 4</span>
+          <h2>4. Interfaz general y navegación</h2>
+          <p>
+            Después de una autenticación válida, el área interna utiliza una disposición general
+            compuesta por cabecera, menú lateral, contenido de la página y notificaciones. El menú
+            que se muestra depende del rol.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3><span class="badge admin">Administrador</span></h3>
+              <p>
+                Panel, beneficiarios, donaciones, voluntarios, actividades, solicitudes,
+                documentos, reportes, perfil y administración.
+              </p>
+            </article>
+            <article class="card">
+              <h3><span class="badge">Usuario autenticado</span></h3>
+              <p>Mi perfil y acceso al portal público. No se presentan los módulos administrativos.</p>
+            </article>
+          </div>
+          <h3>4.1 Patrón habitual de una pantalla</h3>
+          <ul>
+            <li>Encabezado con nombre de la sección y, según el módulo, acción principal.</li>
+            <li>Barra o campos de búsqueda y filtros.</li>
+            <li>Tabla o tarjetas con registros y acciones por fila.</li>
+            <li>Formulario modal o lateral para crear y editar.</li>
+            <li>Mensajes visuales de carga, éxito, error o ausencia de resultados.</li>
+          </ul>
+          <div class="callout">
+            <strong>Filtros y búsqueda</strong>
+            Las búsquedas y filtros trabajan sobre los datos cargados por el módulo. Si no encuentra
+            un registro, primero elimine filtros, verifique la escritura y actualice el módulo.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-04</span>. Estructura general del área
+              autenticada: cabecera, menú y contenido. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="panel">
+          <span class="chapter-kicker">Capítulo 5</span>
+          <h2>5. Panel de control</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Obtener una vista resumida de beneficiarios, donaciones, voluntarios, actividades, solicitudes y documentos.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Inicio/Panel, o ruta <code>/dashboard</code>.</dd>
+            <dt>Información</dt>
+            <dd>No se requiere ingresar datos para consultar el resumen.</dd>
+            <dt>Resultado</dt>
+            <dd>Indicadores consolidados y accesos directos a los módulos.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Ingrese con una cuenta administradora aprobada.</li>
+            <li>Seleccione <strong>Panel de control</strong> en el menú.</li>
+            <li>Revise los indicadores presentados.</li>
+            <li>Use <strong>Actualizar</strong> si necesita volver a consultar los datos.</li>
+            <li>Abra el módulo correspondiente desde su acceso directo si necesita revisar el detalle.</li>
+          </ol>
+          <div class="callout warning">
+            <strong>Indicadores no cargados</strong>
+            Si aparece un aviso de actualización fallida, compruebe la conectividad y vuelva a
+            intentarlo. El panel no reemplaza la validación del detalle guardado.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-05</span>. Panel con indicadores y accesos.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="beneficiarios">
+          <span class="chapter-kicker">Capítulo 6</span>
+          <h2>6. Administración y consulta de beneficiarios</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Registrar, consultar, actualizar y archivar fichas del padrón institucional.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Beneficiarios, o ruta <code>/beneficiaries</code>.</dd>
+            <dt>Información</dt>
+            <dd>Datos personales, contacto, domicilio o sector, situación familiar y notas. Los campos marcados como obligatorios deben completarse.</dd>
+            <dt>Resultado</dt>
+            <dd>Registro visible en el listado, con posibilidad de edición y archivo lógico.</dd>
+          </dl>
+          <h3>6.1 Consultar y buscar</h3>
+          <ol class="procedure">
+            <li>Abra la sección de beneficiarios.</li>
+            <li>Use la búsqueda o filtros disponibles sobre el listado.</li>
+            <li>Seleccione el registro para consultar su detalle.</li>
+            <li>Si no hay coincidencias, quite los filtros o revise el texto.</li>
+          </ol>
+          <h3>6.2 Crear o editar una ficha</h3>
+          <ol class="procedure">
+            <li>Seleccione la acción de alta o la opción de edición de un registro existente.</li>
+            <li>Complete los datos solicitados, prestando atención a los campos obligatorios.</li>
+            <li>Revise nombres, identificadores, contacto y sector antes de guardar.</li>
+            <li>Guarde y confirme que el registro aparece actualizado.</li>
+          </ol>
+          <h3>6.3 Archivar</h3>
+          <p>
+            La acción de archivo conserva la trazabilidad del registro mediante desactivación
+            lógica; no debe interpretarse como eliminación física. Antes de archivar, confirme que
+            se trata del registro correcto.
+          </p>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-06</span>. Listado, búsqueda y ficha de
+              beneficiario. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="donaciones">
+          <span class="chapter-kicker">Capítulo 7</span>
+          <h2>7. Gestión de donaciones y donantes</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Registrar y dar seguimiento a donaciones, conservar datos de donantes y adjuntar un respaldo.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Donaciones, o ruta <code>/donations</code>.</dd>
+            <dt>Información</dt>
+            <dd>Donante/contacto, tipo, descripción, cantidad, unidad o valor, fecha, estado, destino, beneficiario cuando aplique, notas y respaldo opcional. Para donantes: nombre, identificación, tipo, contacto y datos adicionales.</dd>
+            <dt>Resultado</dt>
+            <dd>Donación o donante creado/actualizado; el archivo de respaldo puede almacenarse y asociarse al registro.</dd>
+          </dl>
+          <h3>7.1 Registrar una donación</h3>
+          <ol class="procedure">
+            <li>Abra el módulo y seleccione la pestaña de donaciones.</li>
+            <li>Inicie una nueva donación.</li>
+            <li>Identifique al donante o ingrese sus datos de contacto según el formulario.</li>
+            <li>Complete tipo, descripción, cantidad/unidad o valor, fecha, estado y destino.</li>
+            <li>Si corresponde, relacione un beneficiario y añada observaciones.</li>
+            <li>Adjunte un comprobante de respaldo si se dispone de uno.</li>
+            <li>Guarde y verifique el registro en el listado.</li>
+          </ol>
+          <h3>7.2 Administrar donantes</h3>
+          <ol class="procedure">
+            <li>Seleccione la pestaña de donantes.</li>
+            <li>Cree, consulte o edite un donante.</li>
+            <li>Revise identificación, tipo de donante y medios de contacto.</li>
+            <li>Guarde los cambios; utilice búsqueda y estado para localizar registros.</li>
+          </ol>
+          <div class="callout">
+            <strong>Búsqueda y filtros</strong>
+            El módulo permite buscar y filtrar donaciones por criterios como tipo y estado. Los
+            registros pueden editarse o archivarse sin eliminación física.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-07</span>. Pestañas de donaciones y donantes.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="voluntarios">
+          <span class="chapter-kicker">Capítulo 8</span>
+          <h2>8. Administración de voluntarios</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Mantener el padrón de voluntarios, su disponibilidad, áreas, habilidades y contacto de emergencia.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Voluntarios, o ruta <code>/volunteers</code>.</dd>
+            <dt>Información</dt>
+            <dd>Identificación, contacto, sector/dirección, disponibilidad, áreas, habilidades, contacto de emergencia, estado, fecha y notas.</dd>
+            <dt>Resultado</dt>
+            <dd>Voluntario consultable, editable y archivable en el padrón.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Busque por nombre, identificación, habilidad o sector y, si es necesario, filtre por estado.</li>
+            <li>Para un alta, seleccione la acción de nuevo registro.</li>
+            <li>Complete los campos obligatorios y la información de disponibilidad.</li>
+            <li>Registre áreas de interés, habilidades y contacto de emergencia.</li>
+            <li>Guarde y confirme que el nuevo registro puede localizarse.</li>
+            <li>Para una actualización, abra la ficha, edite y guarde; para retirar del listado activo, use la acción de archivo.</li>
+          </ol>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-08</span>. Padrón y formulario de voluntario.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="actividades">
+          <span class="chapter-kicker">Capítulo 9</span>
+          <h2>9. Registro y consulta de actividades</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Planificar, consultar y dar seguimiento al estado de actividades institucionales.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Actividades, o ruta <code>/activities</code>.</dd>
+            <dt>Información</dt>
+            <dd>Título, tipo, fecha/hora, lugar, descripción, estado, responsable, voluntarios, beneficiarios, cantidad de participantes y notas.</dd>
+            <dt>Resultado</dt>
+            <dd>Actividad creada o actualizada, localizada mediante búsqueda y filtros de tipo o estado.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Abra actividades e inicie un nuevo registro o edite una actividad existente.</li>
+            <li>Complete el título, tipo, fecha, horario y lugar.</li>
+            <li>Ingrese descripción, estado y responsable.</li>
+            <li>Relacione los voluntarios, beneficiarios y número de participantes que sean aplicables.</li>
+            <li>Revise las notas y guarde.</li>
+            <li>Use las acciones de estado disponibles para registrar su avance.</li>
+          </ol>
+          <div class="callout warning">
+            <strong>Evidencias</strong>
+            Este módulo no expone una acción específica de captura de evidencias. Si una evidencia
+            debe conservarse, utilice el módulo de documentos siguiendo las políticas internas.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-09</span>. Listado y formulario de actividad.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="solicitudes">
+          <span class="chapter-kicker">Capítulo 10</span>
+          <h2>10. Solicitudes y necesidades</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Registrar necesidades, priorizarlas y dar seguimiento a su atención.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Solicitudes, o ruta <code>/requests</code>.</dd>
+            <dt>Información</dt>
+            <dd>Código, título, categoría, prioridad, estado, beneficiario o solicitante, teléfono, sector, descripción, fecha y notas de resolución.</dd>
+            <dt>Resultado</dt>
+            <dd>Solicitud creada o actualizada y visible con sus filtros de categoría y estado.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Abra solicitudes y seleccione la creación de un nuevo registro.</li>
+            <li>Complete los datos de identificación, categoría, prioridad y estado.</li>
+            <li>Registre quién solicita, su medio de contacto y sector.</li>
+            <li>Describa con claridad la necesidad y su fecha.</li>
+            <li>Guarde. En avances posteriores, edite el estado y documente la resolución.</li>
+          </ol>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-10</span>. Búsqueda, filtros y seguimiento de
+              solicitud. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="documentos">
+          <span class="chapter-kicker">Capítulo 11</span>
+          <h2>11. Gestión documental y evidencias</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Almacenar archivos y sus metadatos, asociarlos a un módulo o referencia, abrirlos y archivar el índice del documento.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Documentos, o ruta <code>/documents</code>.</dd>
+            <dt>Información</dt>
+            <dd>Título, módulo, referencia, tipo, descripción y archivo. La interfaz informa un máximo de 10 MB por archivo.</dd>
+            <dt>Resultado</dt>
+            <dd>Archivo disponible desde la interfaz y metadatos consultables mediante filtros.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Seleccione la acción para subir un documento.</li>
+            <li>Elija el módulo relacionado y escriba un título descriptivo.</li>
+            <li>Complete la referencia, tipo y descripción según corresponda.</li>
+            <li>Seleccione un archivo válido de hasta 10 MB.</li>
+            <li>Confirme la carga y verifique que el documento aparezca en el listado.</li>
+            <li>Use <strong>Abrir</strong> para consultarlo; use <strong>Archivar</strong> cuando ya no deba mostrarse como activo.</li>
+          </ol>
+          <p>
+            La interfaz admite archivos PDF, imágenes y documentos de Word o Excel. Utilice nombres
+            claros, sin información reservada innecesaria en el nombre del archivo.
+          </p>
+          <div class="callout danger">
+            <strong>Archivos sensibles</strong>
+            No suba información que la Fundación no esté autorizada a tratar. Las reglas actuales
+            del almacenamiento limitan el tamaño, pero la política y clasificación institucional de
+            cada documento deben ser definidas por la organización.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-11</span>. Repositorio y formulario de carga.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="reportes">
+          <span class="chapter-kicker">Capítulo 12</span>
+          <h2>12. Reportes, filtros y exportación</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Consolidar indicadores de los módulos y exportar la información disponible.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Reportes, o ruta <code>/reports</code>.</dd>
+            <dt>Información</dt>
+            <dd>Módulo objetivo, fecha inicial y fecha final cuando se requiera filtrar el período.</dd>
+            <dt>Resultado</dt>
+            <dd>Indicadores actualizados, impresión/PDF, CSV o archivo Excel <code>.xls</code>.</dd>
+          </dl>
+          <h3>12.1 Consultar</h3>
+          <ol class="procedure">
+            <li>Abra reportes.</li>
+            <li>Seleccione todos los módulos o uno específico.</li>
+            <li>Defina las fechas de inicio y fin si necesita un período.</li>
+            <li>Seleccione <strong>Actualizar</strong>.</li>
+            <li>Revise los indicadores antes de exportar.</li>
+          </ol>
+          <h3>12.2 Exportar</h3>
+          <ol class="procedure">
+            <li>Seleccione el formato disponible: impresión/PDF, CSV o Excel.</li>
+            <li>En la impresión, use el diálogo del navegador para imprimir o guardar como PDF.</li>
+            <li>En CSV o Excel, confirme la descarga y conserve el archivo en una ubicación autorizada.</li>
+          </ol>
+          <div class="callout warning">
+            <strong>Control de exportaciones</strong>
+            Las exportaciones pueden contener datos personales. Compórtelos y distribúyalos únicamente
+            con autorización institucional. El sistema calcula indicadores sobre datos consultados;
+            la Fundación debe validar oficialmente las fórmulas y rangos de sus reportes.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-12</span>. Filtros, indicadores y opciones de
+              exportación. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="perfil">
+          <span class="chapter-kicker">Capítulo 13</span>
+          <h2>13. Mi perfil</h2>
+          <p><span class="badge">Usuario autenticado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Consultar y actualizar los datos personales permitidos de la cuenta.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Mi perfil, o ruta <code>/profile</code>.</dd>
+            <dt>Información</dt>
+            <dd>La información presentada en el formulario; el campo requerido debe completarse.</dd>
+            <dt>Resultado</dt>
+            <dd>Perfil actualizado y mensaje de confirmación.</dd>
+          </dl>
+          <ol class="procedure">
+            <li>Abra Mi perfil.</li>
+            <li>Revise la información presentada.</li>
+            <li>Edite únicamente los datos que aparecen como modificables.</li>
+            <li>Guarde y espere el mensaje de resultado.</li>
+          </ol>
+          <p>
+            El usuario no puede modificar su propio rol ni su estado desde esta pantalla. Esas
+            propiedades están controladas por un administrador y por las reglas de seguridad.
+          </p>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-13</span>. Formulario de perfil y estado.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="administracion">
+          <span class="chapter-kicker">Capítulo 14</span>
+          <h2>14. Gestión de usuarios, permisos y auditoría</h2>
+          <p><span class="badge admin">Solo administrador aprobado</span></p>
+          <dl class="module-summary">
+            <dt>Propósito</dt>
+            <dd>Aprobar accesos, administrar estado y rol de cuentas, y consultar eventos de auditoría recientes.</dd>
+            <dt>Acceso</dt>
+            <dd>Menú lateral → Administración, o ruta <code>/admin</code>.</dd>
+            <dt>Información</dt>
+            <dd>Cuenta objetivo, estado/rol deseado y motivo operativo institucional.</dd>
+            <dt>Resultado</dt>
+            <dd>Cambio registrado en el perfil; cuando el servicio esté desplegado, también se sincronizan los permisos de autenticación.</dd>
+          </dl>
+          <h3>14.1 Aprobar una cuenta</h3>
+          <ol class="procedure">
+            <li>Abra Administración.</li>
+            <li>Busque por nombre o correo y filtre por estado o rol.</li>
+            <li>Identifique que corresponde a la persona autorizada.</li>
+            <li>Seleccione Aprobar y confirme la operación si se solicita.</li>
+            <li>Verifique el nuevo estado y el evento en la bitácora disponible.</li>
+          </ol>
+          <h3>14.2 Rechazar, deshabilitar o reactivar</h3>
+          <ol class="procedure">
+            <li>Localice la cuenta y verifique que no sea la suya o una selección equivocada.</li>
+            <li>Seleccione la acción que corresponda al caso.</li>
+            <li>Confirme y revise el estado resultante.</li>
+            <li>Documente fuera del sistema cualquier justificación que exija el procedimiento institucional.</li>
+          </ol>
+          <h3>14.3 Cambiar el rol</h3>
+          <p>
+            El flujo permite asignar roles entre los estados de cuenta disponibles, pero el
+            comportamiento operativo actual distingue <code>admin</code> y <code>user</code>.
+            Otorgue administración únicamente a personas formalmente autorizadas. La sincronización
+            de claims depende de que las Cloud Functions correspondientes estén desplegadas.
+          </p>
+          <div class="callout danger">
+            <strong>Principio de mínimo privilegio</strong>
+            Una cuenta administradora puede modificar accesos y consultar datos institucionales.
+            Evite conceder ese rol por conveniencia y revise periódicamente las cuentas activas.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-14</span>. Gestión de cuentas, roles y bitácora.
+              Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="mensajes">
+          <span class="chapter-kicker">Capítulo 15</span>
+          <h2>15. Mensajes de confirmación y errores frecuentes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Situación</th><th>Qué significa</th><th>Acción recomendada</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Campos obligatorios o formato inválido</td>
+                  <td>Falta un dato o el formulario no acepta su formato.</td>
+                  <td>Revise las marcas del formulario. En nombre, correo y contraseña se aplican validaciones específicas.</td>
+                </tr>
+                <tr>
+                  <td>Acceso pendiente o restringido</td>
+                  <td>La cuenta existe, pero no tiene aprobación o acceso vigente.</td>
+                  <td>Contacte al administrador. No altere ni elimine datos de la cuenta.</td>
+                </tr>
+                <tr>
+                  <td>Error de autenticación</td>
+                  <td>Correo, contraseña o estado de la sesión no son válidos para ingresar.</td>
+                  <td>Verifique el correo, revise mayúsculas y, si corresponde, recupere la contraseña.</td>
+                </tr>
+                <tr>
+                  <td>Error de carga</td>
+                  <td>El módulo no pudo consultar o consolidar datos.</td>
+                  <td>Compruebe la conexión, actualice o espere. Si persiste, informe al soporte técnico.</td>
+                </tr>
+                <tr>
+                  <td>Sin resultados</td>
+                  <td>No hay registros disponibles para los filtros actuales.</td>
+                  <td>Quite filtros, corrija la búsqueda y vuelva a intentar.</td>
+                </tr>
+                <tr>
+                  <td>Archivo rechazado o carga fallida</td>
+                  <td>El archivo puede superar el límite, tener formato no aceptado o existir un problema de carga.</td>
+                  <td>Use un formato permitido, reduzca el tamaño a 10 MB o menos y repita la carga.</td>
+                </tr>
+                <tr>
+                  <td>Cambio de perfil guardado, claims no sincronizados</td>
+                  <td>El estado o rol está en el perfil, pero la sincronización de permisos puede haber fallado.</td>
+                  <td>No vuelva a cambiar la cuenta de forma repetida. Informe al administrador técnico para verificar Functions.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Antes de reportar un incidente</strong>
+            Registre la ruta del módulo, la acción realizada, la hora aproximada y el mensaje exacto.
+            No incluya contraseñas, tokens ni datos personales completos en la comunicación.
+          </div>
+        </section>
+
+        <section class="chapter" id="seguridad">
+          <span class="chapter-kicker">Capítulo 16</span>
+          <h2>16. Recomendaciones de seguridad y cierre de sesión</h2>
+          <ul>
+            <li>Use una contraseña exclusiva y no la comparta.</li>
+            <li>No acceda desde dispositivos públicos sin cerrar correctamente la sesión.</li>
+            <li>Bloquee el equipo cuando se ausente y evite dejar reportes o fichas abiertos.</li>
+            <li>Verifique destinatarios antes de enviar archivos exportados.</li>
+            <li>No copie datos a aplicaciones personales o cuentas de almacenamiento no autorizadas.</li>
+            <li>Revise siempre el registro seleccionado antes de editarlo o archivarlo.</li>
+            <li>Solicite la deshabilitación inmediata de una cuenta perdida o de personal que deja la institución.</li>
+          </ul>
+          <h3>16.1 Cerrar sesión</h3>
+          <ol class="procedure">
+            <li>Ubique la acción de cierre de sesión en la interfaz autenticada.</li>
+            <li>Seleccione cerrar sesión.</li>
+            <li>Compruebe que vuelve a la pantalla pública o al inicio de sesión.</li>
+            <li>Si utilizó un dispositivo compartido, cierre la pestaña y borre archivos descargados.</li>
+          </ol>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">USER-CAP-15</span>. Ubicación de la acción de cerrar
+              sesión. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter faq" id="preguntas">
+          <span class="chapter-kicker">Capítulo 17</span>
+          <h2>17. Preguntas frecuentes</h2>
+          <details>
+            <summary>¿Por qué me registré pero no veo los módulos?</summary>
+            <p>Las cuentas nuevas quedan pendientes y con rol de usuario. Solo un administrador puede aprobarlas y cambiar permisos.</p>
+          </details>
+          <details>
+            <summary>¿Una cuenta de usuario aprobada puede gestionar beneficiarios o donaciones?</summary>
+            <p>No. Esas funciones son exclusivas del administrador aprobado en la implementación actual.</p>
+          </details>
+          <details>
+            <summary>¿Puedo eliminar permanentemente un registro institucional?</summary>
+            <p>La interfaz y las reglas favorecen archivar o desactivar. No existe borrado físico habilitado para los módulos institucionales.</p>
+          </details>
+          <details>
+            <summary>¿Puedo recuperar una contraseña desde el módulo interno?</summary>
+            <p>La opción implementada está en la pantalla de inicio de sesión. Desde allí se solicita el correo de restablecimiento.</p>
+          </details>
+          <details>
+            <summary>¿El listado general de cada módulo se puede exportar?</summary>
+            <p>La exportación verificada está en Reportes: impresión/PDF, CSV y Excel .xls. No se documenta exportación directa en los demás módulos.</p>
+          </details>
+          <details>
+            <summary>¿El sistema envía WhatsApp, SMS o notificaciones automáticas?</summary>
+            <p>No se verificó una integración de ese tipo en la implementación. No se documentan como funciones disponibles.</p>
+          </details>
+          <details>
+            <summary>¿Se realizan respaldos automáticos desde esta interfaz?</summary>
+            <p>No existe una pantalla o acción de respaldo/restauración para usuarios. La estrategia de respaldo es un asunto técnico pendiente de verificación.</p>
+          </details>
+        </section>
+
+        <section class="chapter" id="capturas">
+          <span class="chapter-kicker">Capítulo 18</span>
+          <h2>18. Registro para incorporación posterior de capturas</h2>
+          <p>
+            Los identificadores siguientes permiten localizar los espacios reservados. Sustituya el
+            contenido del elemento <code>.screenshot-area</code> por una imagen real, conserve
+            <code>figcaption</code> y actualice la última frase.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Identificador</th><th>Pantalla o procedimiento</th><th>Contenido esperado</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>USER-CAP-01</td><td>Registro</td><td>Formulario completo sin datos personales reales.</td></tr>
+                <tr><td>USER-CAP-02</td><td>Inicio de sesión</td><td>Campos de correo y contraseña sin credenciales.</td></tr>
+                <tr><td>USER-CAP-03</td><td>Estado pendiente</td><td>Mensaje de aprobación pendiente o acceso restringido.</td></tr>
+                <tr><td>USER-CAP-04</td><td>Interfaz interna</td><td>Cabecera, menú, área principal y notificaciones.</td></tr>
+                <tr><td>USER-CAP-05</td><td>Panel</td><td>Indicadores y accesos a módulos.</td></tr>
+                <tr><td>USER-CAP-06–USER-CAP-11</td><td>Módulos operativos</td><td>Lista, filtros y formulario de cada módulo con datos de prueba.</td></tr>
+                <tr><td>USER-CAP-12</td><td>Reportes</td><td>Filtros, resultados y botones de exportación.</td></tr>
+                <tr><td>USER-CAP-13</td><td>Perfil</td><td>Datos modificables con valores ficticios.</td></tr>
+                <tr><td>USER-CAP-14</td><td>Administración</td><td>Cuentas, acciones, filtros y bitácora sin datos reales.</td></tr>
+                <tr><td>USER-CAP-15</td><td>Cierre de sesión</td><td>Ubicación exacta del control.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre aria-label="Ejemplo de sustitución de captura">&lt;div class="screenshot-area"&gt;
+  &lt;img src="../../ruta/usuario-capturas/USER-CAP-05.png"
+       alt="Panel de control con indicadores del sistema"&gt;
+&lt;/div&gt;</pre>
+          <div class="callout warning">
+            <strong>Privacidad de capturas</strong>
+            Use datos ficticios o enmascare nombres, identificaciones, correos, teléfonos,
+            direcciones, fotografías y valores sensibles antes de incorporar imágenes.
+          </div>
+        </section>
+
+        <footer class="document-footer">
+          Manual de usuario · Sistema de Gestión Integral · Fundación Regalando Sonrisas
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manual técnico del Sistema de Gestión Integral de la Fundación Regalando Sonrisas."
+    />
+    <title>Manual técnico | Fundación Regalando Sonrisas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <div class="manual-shell">
+      <aside class="sidebar" aria-label="Índice del manual técnico">
+        <a class="sidebar-brand" href="#portada">
+          <span class="eyebrow">Fundación Regalando Sonrisas</span>
+          <strong>Sistema de Gestión Integral</strong>
+        </a>
+        <p class="sidebar-title">Contenido</p>
+        <nav aria-label="Navegación del manual técnico">
+          <ol class="toc">
+            <li><a href="#portada">Portada</a></li>
+            <li><a href="#alcance">1. Alcance</a></li>
+            <li><a href="#solucion">2. Solución</a></li>
+            <li><a href="#arquitectura">3. Arquitectura</a></li>
+            <li><a href="#tecnologias">4. Tecnologías</a></li>
+            <li><a href="#estructura">5. Estructura</a></li>
+            <li><a href="#modulos">6. Módulos</a></li>
+            <li><a href="#datos">7. Modelo de datos</a></li>
+            <li><a href="#autenticacion">8. Autenticación</a></li>
+            <li><a href="#seguridad">9. Seguridad</a></li>
+            <li><a href="#integraciones">10. Integraciones</a></li>
+            <li><a href="#configuracion">11. Configuración</a></li>
+            <li><a href="#desarrollo">12. Desarrollo local</a></li>
+            <li><a href="#build">13. Compilación</a></li>
+            <li><a href="#despliegue">14. Despliegue</a></li>
+            <li><a href="#errores">15. Errores y registros</a></li>
+            <li><a href="#mantenimiento">16. Mantenimiento</a></li>
+            <li><a href="#respaldos">17. Respaldos</a></li>
+            <li><a href="#problemas">18. Solución de problemas</a></li>
+            <li><a href="#pendientes">19. Pendientes verificados</a></li>
+            <li><a href="#capturas">20. Registro de capturas</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <main class="manual" id="contenido">
+        <header class="cover" id="portada">
+          <div class="cover-content">
+            <span class="eyebrow">Manual técnico</span>
+            <h1>Sistema de Gestión Integral</h1>
+            <p class="cover-subtitle">
+              Arquitectura, configuración, desarrollo, seguridad, despliegue y mantenimiento de la
+              solución institucional.
+            </p>
+            <p class="cover-meta">
+              <span>Fundación Regalando Sonrisas</span>
+              <span>Quito, Ecuador</span>
+              <span>Versión documental 1.0</span>
+              <span>Preparado en diciembre de 2026</span>
+            </p>
+          </div>
+        </header>
+
+        <section class="chapter" id="alcance">
+          <span class="chapter-kicker">Capítulo 1</span>
+          <h2>1. Introducción y alcance técnico</h2>
+          <p class="lead">
+            Este documento permite a desarrolladores y personal técnico comprender, instalar,
+            ejecutar, validar, desplegar y mantener el Sistema de Gestión Integral a partir del
+            código versionado en el repositorio.
+          </p>
+          <p>
+            La descripción prioriza la implementación observable en el repositorio y contrasta la
+            documentación de <code>docs/</code>. Cuando existe una diferencia, se declara de forma
+            explícita. No se asume que servicios externos estén desplegados solamente porque su
+            código exista localmente.
+          </p>
+          <div class="callout danger">
+            <strong>Información sensible</strong>
+            No se incluyen contraseñas, JSON de cuentas de servicio, claves privadas ni tokens.
+            Las credenciales administradoras deben mantenerse fuera del repositorio y revocarse
+            cuando se trate de credenciales temporales.
+          </div>
+          <h3>1.1 Audiencia</h3>
+          <ul>
+            <li>Desarrolladores frontend de Angular y TypeScript.</li>
+            <li>Responsables de infraestructura Firebase.</li>
+            <li>Personal de soporte, calidad y despliegue.</li>
+            <li>Revisores técnicos, académicos e institucionales.</li>
+          </ul>
+          <h3>1.2 Fuera de alcance</h3>
+          <p>
+            No se documenta como implementado: contabilidad, nómina, facturación electrónica,
+            pasarela de pago, mensajería por WhatsApp o SMS, ni notificaciones externas. Tampoco
+            existe en el repositorio una estrategia operativa completa de respaldo y restauración.
+          </p>
+        </section>
+
+        <section class="chapter" id="solucion">
+          <span class="chapter-kicker">Capítulo 2</span>
+          <h2>2. Descripción general de la solución</h2>
+          <p>
+            La solución es una aplicación web de una sola página (SPA) construida con Angular. El
+            navegador consume servicios de Firebase para autenticación, datos, archivos y funciones
+            privilegiadas. Firebase Hosting sirve los artefactos estáticos de producción.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Portal público</h3>
+              <p>Landing institucional, inicio de sesión, registro, estado de cuenta y documentos legales.</p>
+            </article>
+            <article class="card">
+              <h3>Área autenticada</h3>
+              <p>Perfil para cuentas aprobadas y módulos institucionales reservados al administrador.</p>
+            </article>
+            <article class="card">
+              <h3>Persistencia</h3>
+              <p>Cloud Firestore para datos y metadatos; Cloud Storage para documentos y respaldos.</p>
+            </article>
+            <article class="card">
+              <h3>Lógica privilegiada</h3>
+              <p>Cloud Functions para salud, auditoría, sincronización de claims y bootstrap administrativo.</p>
+            </article>
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">TECH-CAP-01</span>. Vista general de la aplicación en
+              un entorno de demostración. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="arquitectura">
+          <span class="chapter-kicker">Capítulo 3</span>
+          <h2>3. Arquitectura del sistema</h2>
+          <p>
+            El frontend sigue una separación inspirada en Clean Architecture. Las dependencias
+            apuntan desde presentación hacia aplicación y dominio; infraestructura implementa los
+            contratos. La composición de implementaciones se realiza en el archivo de proveedores.
+          </p>
+          <pre aria-label="Diagrama de arquitectura">Navegador
+   │
+   ├─ Presentation: páginas, layouts, guards, componentes, SessionStore
+   │      │
+   │      └─ Application: casos de uso de auth, users y audit
+   │             │
+   │             └─ Domain: entidades + contratos de repositorio
+   │
+   └─ Infrastructure: adaptadores Firebase y FoundationModulesService
+          │
+          ├─ Firebase Authentication
+          ├─ Cloud Firestore
+          ├─ Cloud Storage
+          └─ Cloud Functions</pre>
+          <h3>3.1 Flujo de una operación</h3>
+          <ol>
+            <li>La página recoge y valida la entrada del usuario.</li>
+            <li>Un caso de uso o servicio de módulos interpreta la operación.</li>
+            <li>La infraestructura ejecuta el SDK de Firebase.</li>
+            <li>Las reglas de Firestore/Storage validan identidad y permisos.</li>
+            <li>La UI muestra el resultado mediante estados y notificaciones.</li>
+            <li>Las acciones pertinentes intentan registrar evidencia de auditoría.</li>
+          </ol>
+          <h3>3.2 Carga de componentes y rutas</h3>
+          <p>
+            Las páginas son componentes standalone y se cargan de forma diferida desde el enrutador.
+            Las rutas internas comparten <code>MainLayoutComponent</code>. La ruta raíz del portal y
+            las páginas legales son públicas; las rutas internas pasan por guardias.
+          </p>
+          <h3>3.3 Límites de la separación</h3>
+          <p>
+            La separación arquitectónica está implementada con mayor rigor en autenticación,
+            usuarios y auditoría. Los módulos operativos se apoyan en un servicio de infraestructura
+            común para operaciones de Firestore, de modo que su lógica no está distribuida como
+            casos de uso individuales en el momento auditado.
+          </p>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">TECH-CAP-02</span>. Diagrama de componentes o captura
+              de la estructura del código. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="tecnologias">
+          <span class="chapter-kicker">Capítulo 4</span>
+          <h2>4. Tecnologías, frameworks y dependencias</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Capa</th><th>Tecnología</th><th>Versión declarada</th><th>Uso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Frontend</td><td>Angular</td><td>22.2.x</td><td>Standalone components, routing, Signals y build.</td></tr>
+                <tr><td>Lenguaje</td><td>TypeScript</td><td>~6.0.2</td><td>Tipado de frontend, dominio y funciones.</td></tr>
+                <tr><td>Servicios web</td><td>Firebase JS SDK</td><td>^13.3.0</td><td>Auth, Firestore, Storage y Functions.</td></tr>
+                <tr><td>Reactividad</td><td>RxJS</td><td>~7.8.0</td><td>Flujos reactivos en servicios y repositorios.</td></tr>
+                <tr><td>Pruebas</td><td>Vitest</td><td>^5.0.0</td><td>Pruebas unitarias del proyecto principal.</td></tr>
+                <tr><td>Calidad</td><td>ESLint / Angular ESLint / Prettier</td><td>9.x / 22.x / 3.x</td><td>Análisis estático y formato.</td></tr>
+                <tr><td>Backend</td><td>Firebase Functions, Admin SDK</td><td>Functions 6.x, Admin 13.x</td><td>Funciones HTTPS/callable y administración privilegiada.</td></tr>
+                <tr><td>Runtime Functions</td><td>Node.js</td><td>20</td><td>Entorno declarado por <code>functions/package.json</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>4.1 Requisitos de herramienta</h3>
+          <ul>
+            <li>Node.js 22.22.3+ de la serie 22 o 24.15.0+ de la serie 24 para frontend.</li>
+            <li>npm 11.19.1, según <code>packageManager</code>.</li>
+            <li>Java 21+ para Firestore Emulator y pruebas de reglas.</li>
+            <li>Node.js 24.12+ para las pruebas de reglas con la versión de dependencias actual.</li>
+            <li>Git para obtener y versionar el código.</li>
+          </ul>
+          <div class="callout warning">
+            <strong>Compatibilidad de versiones</strong>
+            El requisito de Node de Functions (20) difiere del runtime recomendado para el
+            frontend/CLI. Mantenga los procesos y comandos dentro de sus respectivos directorios y
+            consulte el <code>package.json</code> antes de actualizar.
+          </div>
+        </section>
+
+        <section class="chapter" id="estructura">
+          <span class="chapter-kicker">Capítulo 5</span>
+          <h2>5. Estructura de directorios</h2>
+          <pre>/
+├── docs/                         Documentación técnica existente
+├── functions/
+│   ├── src/                      Cloud Functions y bootstrap TypeScript
+│   ├── lib/                      Salida compilada versionada
+│   ├── package.json
+│   └── tsconfig.json
+├── public/                       Activos públicos estáticos
+├── src/
+│   ├── app/
+│   │   ├── domain/               Entidades y contratos
+│   │   ├── application/          Casos de uso
+│   │   ├── infrastructure/       Firebase, repositorios y servicios
+│   │   └── presentation/         Páginas, layout, guards, estado y UI
+│   ├── environments/             Configuración por entorno
+│   ├── index.html
+│   ├── main.ts
+│   └── styles.scss
+├── tests/                        Pruebas de reglas de Firebase
+├── firebase.json
+├── firestore.rules
+├── firestore.indexes.json
+├── storage.rules
+├── angular.json
+└── package.json</pre>
+          <h3>5.1 Puntos de entrada</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Archivo</th><th>Responsabilidad</th></tr></thead>
+              <tbody>
+                <tr><td><code>src/main.ts</code></td><td>Arranque de la aplicación Angular.</td></tr>
+                <tr><td><code>src/app/app.config.ts</code></td><td>Configuración global, router y proveedores.</td></tr>
+                <tr><td><code>src/app/app.routes.ts</code></td><td>Rutas públicas, internas, guardias y carga diferida.</td></tr>
+                <tr><td><code>src/app/app.providers.ts</code></td><td>Inyección entre contratos y adaptadores Firebase.</td></tr>
+                <tr><td><code>src/environments/*</code></td><td>Selección de servicios reales o emuladores.</td></tr>
+                <tr><td><code>functions/src/index.ts</code></td><td>Funciones de salud, auditoría y sincronización.</td></tr>
+                <tr><td><code>functions/src/bootstrap-admin.ts</code></td><td>Alta controlada del primer administrador.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter" id="modulos">
+          <span class="chapter-kicker">Capítulo 6</span>
+          <h2>6. Módulos, componentes y lógica</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ruta</th><th>Rol requerido</th><th>Comportamiento implementado</th><th>Persistencia</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/</code>, <code>/terminos…</code>, <code>/politica…</code></td><td>Público</td><td>Contenido institucional y legal local.</td><td>Sin datos operativos.</td></tr>
+                <tr><td><code>/login</code>, <code>/register</code>, <code>/pending</code></td><td>Sesión pública/estado</td><td>Login, reset, registro legal y estado.</td><td>Auth, perfil y aceptación legal.</td></tr>
+                <tr><td><code>/dashboard</code></td><td>Admin aprobado</td><td>Indicadores y enlaces.</td><td>Consultas a colecciones.</td></tr>
+                <tr><td><code>/beneficiaries</code></td><td>Admin aprobado</td><td>CRUD lógico, detalle, búsqueda/filtros.</td><td><code>beneficiaries</code>.</td></tr>
+                <tr><td><code>/donations</code></td><td>Admin aprobado</td><td>Pestañas de donaciones/donantes, filtros y comprobantes.</td><td><code>donations</code>, <code>donors</code>, Storage.</td></tr>
+                <tr><td><code>/volunteers</code></td><td>Admin aprobado</td><td>CRUD lógico, búsqueda, disponibilidad.</td><td><code>volunteers</code>.</td></tr>
+                <tr><td><code>/activities</code></td><td>Admin aprobado</td><td>Planificación, detalle y cambios de estado.</td><td><code>activities</code>.</td></tr>
+                <tr><td><code>/requests</code></td><td>Admin aprobado</td><td>Registro, categoría, prioridad y resolución.</td><td><code>requests</code>.</td></tr>
+                <tr><td><code>/documents</code></td><td>Admin aprobado</td><td>Metadatos, carga, apertura y archivo.</td><td><code>documents</code> + Storage.</td></tr>
+                <tr><td><code>/reports</code></td><td>Admin aprobado</td><td>Consolidación, filtros, imprimir/PDF, CSV y XLS.</td><td>Consulta de colecciones.</td></tr>
+                <tr><td><code>/profile</code></td><td>Autenticado/aprobado</td><td>Consulta y edición de campos personales permitidos.</td><td><code>users/{uid}</code>.</td></tr>
+                <tr><td><code>/admin</code></td><td>Admin aprobado</td><td>Aprobación, roles, estados y bitácora.</td><td>Usuarios, claims y auditoría.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>6.1 Estado y filtros</h3>
+          <p>
+            Los componentes operativos cargan colecciones mediante servicios de módulos. La búsqueda,
+            filtros por tipo/estado y cálculos secundarios se aplican en memoria sobre esos
+            resultados. Los filtros no equivalen a una consulta compuesta de Firestore.
+          </p>
+          <h3>6.2 Escritura y desactivación</h3>
+          <p>
+            Las operaciones de alta y edición son persistentes. El servicio común y las reglas no
+            aplican borrado físico a las entidades institucionales; usan desactivación lógica o
+            propiedades de estado. Antes de migrar el esquema, verifique cómo se filtran activos e
+            inactivos en los componentes.
+          </p>
+          <h3>6.3 Exportación</h3>
+          <p>
+            La única exportación explícita del inventario actual pertenece al módulo de reportes.
+            La impresión usa el navegador, mientras CSV y Excel se generan en el cliente como
+            descargas Blob. Los demás módulos permiten consulta, apertura o carga, pero no exponen
+            una exportación general verificada.
+          </p>
+        </section>
+
+        <section class="chapter" id="datos">
+          <span class="chapter-kicker">Capítulo 7</span>
+          <h2>7. Modelo de datos y colecciones</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Colección/ruta</th><th>Entidad o función</th><th>Campos destacados</th></tr></thead>
+              <tbody>
+                <tr><td><code>users/{uid}</code></td><td>Usuario y acceso</td><td><code>role</code>, <code>status</code>, nombre, correo, contacto y metadatos.</td></tr>
+                <tr><td><code>users/{uid}/legal_acceptances/{id}</code></td><td>Evidencia legal</td><td>Versiones de términos/privacidad, banderas aceptadas, fecha de servidor.</td></tr>
+                <tr><td><code>system_config</code></td><td>Control de inicialización</td><td>Documento de bootstrap.</td></tr>
+                <tr><td><code>audit_logs</code></td><td>Bitácora</td><td>Actor, acción, módulo, entidad, fecha y detalle.</td></tr>
+                <tr><td><code>beneficiaries</code></td><td>Beneficiario</td><td>Identidad, contacto, sector, familia, estado y notas.</td></tr>
+                <tr><td><code>donations</code></td><td>Donación</td><td>Código, tipo, cantidad/valor, fecha, estado, destino y respaldo.</td></tr>
+                <tr><td><code>donors</code></td><td>Donante</td><td>Nombre, identificación, tipo, contacto y notas.</td></tr>
+                <tr><td><code>volunteers</code></td><td>Voluntario</td><td>Contacto, disponibilidad, habilidades y emergencia.</td></tr>
+                <tr><td><code>activities</code></td><td>Actividad</td><td>Tipo, fecha, lugar, responsable, participantes y estado.</td></tr>
+                <tr><td><code>requests</code></td><td>Solicitud</td><td>Categoría, prioridad, solicitante, estado y resolución.</td></tr>
+                <tr><td><code>documents</code></td><td>Documento</td><td>Título, módulo, referencia, tipo, descripción, ruta Storage.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>7.1 Relaciones</h3>
+          <p>
+            Los metadatos de documento relacionan módulo y registro mediante identificadores. Las
+            donaciones pueden incluir una referencia de beneficiario. Actividades contienen o
+            referencian participantes, responsables y beneficiarios según el modelo implementado.
+          </p>
+          <h3>7.2 Versiones legales</h3>
+          <p>
+            La versión vigente se define en la entidad de documentos legales y se exige también en
+            literales de las reglas. La versión observada es <code>1.0</code>. Al publicarla, deben
+            cambiar conjuntamente: contenido, constante TypeScript, reglas Firestore y pruebas.
+          </p>
+          <div class="callout danger">
+            <strong>Privacidad de datos</strong>
+            No cree exportaciones de datos reales para documentación, pruebas o capturas. Use un
+            proyecto demo o los emuladores y datos ficticios.
+          </div>
+        </section>
+
+        <section class="chapter" id="autenticacion">
+          <span class="chapter-kicker">Capítulo 8</span>
+          <h2>8. Autenticación, sesión y autorización</h2>
+          <h3>8.1 Inicio de sesión y sesión persistente</h3>
+          <p>
+            Firebase Authentication gestiona credenciales, tokens y persistencia local del navegador.
+            La aplicación observa la sesión y resuelve el perfil asociado; no almacena contraseñas ni
+            tokens propios.
+          </p>
+          <h3>8.2 Registro</h3>
+          <ol>
+            <li>Crear la identidad de Authentication.</li>
+            <li>Crear evidencia de aceptación legal con versiones vigentes.</li>
+            <li>Crear el perfil <code>users/{uid}</code> con estado <code>pending</code> y rol <code>user</code>.</li>
+            <li>Ante fallo de evidencia, el flujo elimina la cuenta creada en ese intento.</li>
+          </ol>
+          <h3>8.3 Guardias y enrutamiento</h3>
+          <ul>
+            <li><strong>guestGuard:</strong> evita que una sesión verificada vuelva a login/registro.</li>
+            <li><strong>authGuard:</strong> exige sesión inicializada, aprobada y perfil válido.</li>
+            <li><strong>roleGuard:</strong> comprueba roles permitidos y redirige según ruta.</li>
+            <li><strong>Rutas administrativas:</strong> el panel y todos los módulos institucionales exigen <code>admin</code>.</li>
+            <li><strong>Perfil:</strong> ruta disponible para el usuario autenticado aprobado.</li>
+          </ul>
+          <h3>8.4 Estados y roles</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Elemento</th><th>Valores operativos verificados</th><th>Comportamiento</th></tr></thead>
+              <tbody>
+                <tr><td>Estado</td><td><code>pending</code>, <code>approved</code>, rechazado/deshabilitado según flujo</td><td>Controla acceso o restricción.</td></tr>
+                <tr><td>Rol</td><td><code>admin</code>, <code>user</code></td><td>Define módulos disponibles.</td></tr>
+                <tr><td>Tipos reservados</td><td><code>volunteer</code>, <code>authorized_staff</code></td><td>Incluidos en tipos preliminares, sin matriz de acceso implementada ni documentada.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>8.5 Doble fuente de autorización</h3>
+          <p>
+            Los Custom Claims (<code>role</code>, <code>status</code>) permiten validar listados en
+            Firestore. El perfil en <code>users/{uid}</code> sirve como fuente operativa y de
+            actualización. El cliente no puede modificarlos libremente. <code>syncUserAccessClaims</code>
+            sincroniza cambios y revoca tokens cuando corresponde.
+          </p>
+        </section>
+
+        <section class="chapter" id="seguridad">
+          <span class="chapter-kicker">Capítulo 9</span>
+          <h2>9. Seguridad, permisos y protección de datos</h2>
+          <h3>9.1 Firestore</h3>
+          <ul>
+            <li>Denegación por defecto para rutas no cubiertas.</li>
+            <li>Administrador aprobado para listados y CRUD institucional.</li>
+            <li>Usuario limitado a su propio perfil y campos personales permitidos.</li>
+            <li>El usuario no puede autoasignarse rol ni cambiar estado.</li>
+            <li>Evidencia legal inmutable después de creada.</li>
+            <li>Bitácora sin modificación ni eliminación desde clientes comunes.</li>
+            <li>Colecciones institucionales sin borrado físico.</li>
+          </ul>
+          <h3>9.2 Storage</h3>
+          <ul>
+            <li>Acceso restringido a administrador aprobado.</li>
+            <li>Límite de 10 MB en las reglas de tamaño.</li>
+            <li>El código de la pantalla anuncia formatos PDF, imágenes, Word y Excel.</li>
+            <li>No se verificó una validación MIME equivalente en <code>storage.rules</code>.</li>
+          </ul>
+          <h3>9.3 Hosting</h3>
+          <p>
+            Firebase Hosting sirve la SPA sobre HTTPS. La configuración añade
+            <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>,
+            <code>Referrer-Policy</code> y <code>Permissions-Policy</code>; define caché para
+            <code>index.html</code> y recursos con hash. No se aplicó una CSP estricta en la
+            configuración auditada.
+          </p>
+          <h3>9.4 Controles operativos recomendados</h3>
+          <ol>
+            <li>Restringir la API key web por referenciador y APIs.</li>
+            <li>Habilitar correo/contraseña y protección contra enumeración en Firebase Console.</li>
+            <li>Añadir dominios de Hosting y localhost a dominios autorizados.</li>
+            <li>Revisar periódicamente usuarios administradores.</li>
+            <li>Mantener credenciales privilegiadas fuera del repositorio.</li>
+            <li>Definir clasificación, minimización y plazos de conservación de datos personales.</li>
+          </ol>
+          <div class="callout warning">
+            <strong>Configuración externa no demostrable</strong>
+            El repositorio no prueba por sí solo que Firebase Console tenga Email/Password
+            habilitado, dominios autorizados correctos, API key restringida o Functions desplegadas.
+            Estos pasos deben verificarse durante cada entrega.
+          </div>
+        </section>
+
+        <section class="chapter" id="integraciones">
+          <span class="chapter-kicker">Capítulo 10</span>
+          <h2>10. Integraciones y servicios externos</h2>
+          <h3>10.1 Firebase Authentication</h3>
+          <p>Identidad por correo/contraseña, recuperación y persistencia de sesión.</p>
+          <h3>10.2 Cloud Firestore</h3>
+          <p>Base NoSQL para usuarios, datos institucionales, documentos, auditoría y configuración.</p>
+          <h3>10.3 Cloud Storage</h3>
+          <p>Almacenamiento de respaldos y documentos. El cliente y las reglas de Storage están integrados.</p>
+          <h3>10.4 Cloud Functions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Función</th><th>Tipo/propósito</th><th>Observación</th></tr></thead>
+              <tbody>
+                <tr><td><code>healthCheck</code></td><td>Salud del backend</td><td>Respuesta técnica básica.</td></tr>
+                <tr><td><code>logAuditEvent</code></td><td>Registro de auditoría autenticado</td><td>Existe además escritura cliente mediante repositorio.</td></tr>
+                <tr><td><code>syncUserAccessClaims</code></td><td>Callable privilegiada</td><td>Exige admin, actualiza claims y puede revocar refresh tokens.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            El panel intenta invocar la sincronización después de una modificación de acceso, pero
+            advierte y continúa si falla. El perfil puede quedar actualizado en Firestore y los
+            claims desfasados; por eso el despliegue de Functions debe confirmarse.
+          </p>
+          <h3>10.5 Ausencias verificadas</h3>
+          <p>
+            No se observan integraciones de pasarela de pago, correo transaccional propio, WhatsApp,
+            SMS o servicios externos de análisis en la implementación auditada.
+          </p>
+        </section>
+
+        <section class="chapter" id="configuracion">
+          <span class="chapter-kicker">Capítulo 11</span>
+          <h2>11. Configuración y variables de entorno</h2>
+          <h3>11.1 Configuración Angular</h3>
+          <p>
+            La configuración web pública de Firebase se carga desde <code>src/environments/</code>.
+            El entorno de desarrollo apunta a los emuladores; el de producción desactiva hosts
+            locales. Angular realiza sustitución de archivos al compilar producción.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Archivo</th><th>Uso</th></tr></thead>
+              <tbody>
+                <tr><td><code>environment.ts</code></td><td>Desarrollo; emuladores habilitados.</td></tr>
+                <tr><td><code>environment.production.ts</code></td><td>Producción; emuladores deshabilitados.</td></tr>
+                <tr><td><code>firebase-config.ts</code></td><td>Configuración web pública compartida.</td></tr>
+                <tr><td><code>environment.example.ts</code></td><td>Referencia de estructura.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>11.2 Variables del bootstrap</h3>
+          <pre>INITIAL_ADMIN_EMAIL="admin@ejemplo.invalid"
+INITIAL_ADMIN_NAME="Administrador inicial"
+          INITIAL_ADMIN_PASSWORD="DEFINIR_DE_FORMA_SEGURA"
+GOOGLE_APPLICATION_CREDENTIALS="/ruta/fuera/del/repositorio/service-account.json"</pre>
+          <p>
+            La contraseña se utiliza solo si el script necesita crear la cuenta en el entorno
+            indicado. <code>INITIAL_ADMIN_NAME</code> es opcional. La credencial ADC es para el
+            proyecto real y debe estar fuera de Git.
+          </p>
+          <div class="callout danger">
+            <strong>No versionar secretos</strong>
+            No agregue <code>serviceAccountKey*.json</code>, archivos
+            <code>*firebase-adminsdk*.json</code>, <code>.env</code> con valores reales,
+            contraseñas, tokens ni contenido de <code>FIREBASE_SERVICE_ACCOUNT_JSON</code>.
+          </div>
+          <h3>11.3 Puertos de emulación</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Servicio</th><th>Puerto</th><th>Interfaz</th></tr></thead>
+              <tbody>
+                <tr><td>Angular</td><td>4200</td><td><code>http://localhost:4200</code></td></tr>
+                <tr><td>Emulator UI</td><td>4000</td><td><code>http://localhost:4000</code></td></tr>
+                <tr><td>Auth</td><td>9099</td><td><code>127.0.0.1:9099</code></td></tr>
+                <tr><td>Firestore</td><td>8080</td><td><code>127.0.0.1:8080</code></td></tr>
+                <tr><td>Storage</td><td>9199</td><td><code>127.0.0.1:9199</code></td></tr>
+                <tr><td>Functions</td><td>5001</td><td><code>127.0.0.1:5001</code></td></tr>
+                <tr><td>Hosting</td><td>5000</td><td><code>127.0.0.1:5000</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter" id="desarrollo">
+          <span class="chapter-kicker">Capítulo 12</span>
+          <h2>12. Instalación y entorno de desarrollo</h2>
+          <h3>12.1 Instalación del frontend</h3>
+          <pre>git clone https://github.com/ChaeMendoza/fundacion-regalando-sonrisas-project.git
+cd fundacion-regalando-sonrisas-project
+npm ci</pre>
+          <h3>12.2 Dependencias de Functions</h3>
+          <p>Instálelas solo si trabajará con backend o con el bootstrap:</p>
+          <pre>npm --prefix functions install</pre>
+          <h3>12.3 Ejecución local</h3>
+          <p>Terminal 1:</p>
+          <pre>npm run emulators:start</pre>
+          <p>Terminal 2:</p>
+          <pre>npm start</pre>
+          <p>
+            El sitio estará en <code>http://localhost:4200</code> y la interfaz de emuladores en
+            <code>http://localhost:4000</code>. Los datos permanecen en los emuladores, salvo
+            configuración o comando diferente.
+          </p>
+          <h3>12.4 Validar contra servicios reales</h3>
+          <pre>npx ng serve --configuration=production</pre>
+          <div class="callout danger">
+            <strong>Riesgo operativo</strong>
+            El comando anterior usa servicios reales. No cree cuentas de prueba ni modifique
+            registros sin autorización.
+          </div>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">TECH-CAP-03</span>. Firebase Emulator Suite activa y
+              aplicación local. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+          <h3>12.5 Primer administrador local</h3>
+          <ol>
+            <li>Inicie los emuladores.</li>
+            <li>Registre una cuenta desde <code>/register</code>.</li>
+            <li>Ejecute el bootstrap con el correo registrado:</li>
+          </ol>
+          <pre>INITIAL_ADMIN_EMAIL="admin@ejemplo.invalid" \
+npm run admin:bootstrap:emulator</pre>
+          <p>
+            El script es idempotente. Si la cuenta no existe, puede crearla cuando se proporciona
+            <code>INITIAL_ADMIN_PASSWORD</code>. Después del bootstrap, vuelva a iniciar sesión.
+          </p>
+        </section>
+
+        <section class="chapter" id="build">
+          <span class="chapter-kicker">Capítulo 13</span>
+          <h2>13. Calidad, pruebas y compilación</h2>
+          <h3>13.1 Validaciones recomendadas</h3>
+          <pre>npm run lint
+npm test -- --watch=false
+npm run build:production
+npm --prefix functions run build</pre>
+          <h3>13.2 Pruebas de reglas</h3>
+          <pre>npm run test:rules</pre>
+          <p>
+            Este comando inicia solo Auth y Firestore mediante <code>firebase emulators:exec</code>
+            y utiliza el proyecto demo <code>demo-regalando-sonrisas</code>. Requiere Node.js 24.12+
+            y Java 21+.
+          </p>
+          <h3>13.3 Salida de producción</h3>
+          <p>
+            La compilación se ubica en
+            <code>dist/fundacion-regalando-sonrisas/browser</code>. Esa carpeta es el directorio
+            publicado por Firebase Hosting. El fichero <code>index.html</code> usa rutas compatibles
+            con la reescritura SPA.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Comando</th><th>Resultado</th></tr></thead>
+              <tbody>
+                <tr><td><code>npm start</code></td><td>Servidor Angular de desarrollo.</td></tr>
+                <tr><td><code>npm run watch</code></td><td>Build de desarrollo con observación.</td></tr>
+                <tr><td><code>npm run build</code></td><td>Build con configuración production.</td></tr>
+                <tr><td><code>npm test</code></td><td>Pruebas Vitest.</td></tr>
+                <tr><td><code>npm run lint</code></td><td>Reglas ESLint del proyecto.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter" id="despliegue">
+          <span class="chapter-kicker">Capítulo 14</span>
+          <h2>14. Procedimiento de despliegue</h2>
+          <h3>14.1 Precondiciones</h3>
+          <ol>
+            <li>Confirmar cambios, rama y revisión funcional.</li>
+            <li>Verificar configuración de Firebase Console.</li>
+            <li>Ejecutar lint, pruebas, build y pruebas de reglas.</li>
+            <li>Comprobar que no haya secretos ni datos de producción en cambios.</li>
+            <li>Confirmar el proyecto Firebase seleccionado por <code>.firebaserc</code>.</li>
+          </ol>
+          <h3>14.2 Hosting</h3>
+          <pre>npm run deploy:hosting</pre>
+          <p>
+            El <code>predeploy</code> de Hosting ejecuta
+            <code>npm run build:production</code>. Se publica el directorio de browser y se usa
+            rewrite <code>** → /index.html</code>.
+          </p>
+          <h3>14.3 Reglas</h3>
+          <pre>npm run deploy:firestore-rules
+npm run deploy:storage-rules</pre>
+          <p>
+            Publique Storage únicamente cuando el servicio esté habilitado y verificado. Prefiera
+            comandos específicos; <code>npm run deploy</code> puede abarcar más recursos.
+          </p>
+          <h3>14.4 Functions</h3>
+          <pre>npm --prefix functions run build
+firebase deploy --only functions</pre>
+          <p>
+            Functions se compilan antes de su despliegue en la configuración, pero su estado real no
+            queda demostrado por el repositorio. Verifique <code>healthCheck</code> y la
+            sincronización en el entorno destino.
+          </p>
+          <h3>14.5 Bootstrap en producción</h3>
+          <pre>GOOGLE_APPLICATION_CREDENTIALS="/ruta/externa/service-account.json" \
+INITIAL_ADMIN_EMAIL="admin@ejemplo.invalid" \
+npm run admin:bootstrap</pre>
+          <p>
+            Genere una credencial temporal solo si el método operativo autorizado lo requiere.
+            Manténgala fuera del repositorio, ejecútela con el menor alcance posible y revóquela al
+            terminar. El script actualiza <code>system_config/bootstrap</code>,
+            <code>users/{uid}</code>, claims y auditoría.
+          </p>
+          <h3>14.6 Verificación posterior</h3>
+          <ul>
+            <li>Rutas públicas, login, registro, términos y privacidad sin error 404.</li>
+            <li>Registro con casillas requeridas y creación de cuenta pendiente.</li>
+            <li>Login, logout y persistencia tras recargar.</li>
+            <li>Usuario normal sin acceso a módulos administrativos.</li>
+            <li>Administrador con acceso a panel y módulos.</li>
+            <li>Recuperación de contraseña y plantillas de correo.</li>
+            <li>Claims sincronizados tras aprobar o cambiar un rol.</li>
+          </ul>
+          <figure class="screenshot-placeholder">
+            <div class="screenshot-area"><span>ESPACIO RESERVADO PARA CAPTURA</span></div>
+            <figcaption>
+              <span class="placeholder-id">TECH-CAP-04</span>. Resultado de una compilación o
+              despliegue exitoso, sin identificadores sensibles. Captura pendiente de incorporación.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="chapter" id="errores">
+          <span class="chapter-kicker">Capítulo 15</span>
+          <h2>15. Gestión de errores, registros y auditoría</h2>
+          <h3>15.1 Presentación al usuario</h3>
+          <p>
+            Las páginas utilizan estados de carga, avisos, errores, estados vacíos y un servicio de
+            notificación. Los errores de Firebase se traducen o muestran en contexto del módulo.
+          </p>
+          <h3>15.2 Consola y backend</h3>
+          <p>
+            El código registra advertencias y errores con <code>console.warn</code> o
+            <code>console.error</code> en autenticación, auditoría y sincronización. El bootstrap
+            escribe al terminal y termina con estado de error si falla.
+          </p>
+          <h3>15.3 Auditoría</h3>
+          <p>
+            <code>audit_logs</code> registra actor, acción, módulo y contexto. Es inmutable por
+            reglas. Existe una función callable para auditoría, aunque el repositorio cliente también
+            dispone de un repositorio de escritura directa.
+          </p>
+          <div class="callout warning">
+            <strong>Fallos tolerados</strong>
+            Algunos flujos de auditoría no interrumpen la operación principal si el registro falla.
+            El cambio de acceso también puede continuar aunque falle la sincronización de claims.
+            Supervise estos avisos y no los convierta en éxito silencioso.
+          </div>
+        </section>
+
+        <section class="chapter" id="mantenimiento">
+          <span class="chapter-kicker">Capítulo 16</span>
+          <h2>16. Mantenimiento del sistema</h2>
+          <h3>16.1 Antes de modificar</h3>
+          <ol>
+            <li>Revisar la ruta, el guard y la regla de datos que protegerá el cambio.</li>
+            <li>Actualizar entidad, formulario, repositorio/servicio y reglas en conjunto.</li>
+            <li>Agregar pruebas unitarias o de reglas cuando cambie un comportamiento.</li>
+            <li>Ejecutar lint, pruebas, build y test de reglas.</li>
+            <li>Actualizar manuales y documentación institucional.</li>
+          </ol>
+          <h3>16.2 Dependencias</h3>
+          <p>
+            Actualice con ramas controladas. Compruebe los requisitos de Node/Angular, compile y
+            pruebe antes de regenerar el lockfile. No instale paquetes en producción para una única
+            operación manual sin registrarlo en los manifiestos.
+          </p>
+          <h3>16.3 Índices</h3>
+          <p>
+            <code>firestore.indexes.json</code> versiona índices. Si una consulta requiere un índice
+            compuesto, capture el vínculo de Firebase solo como referencia temporal, cree el índice
+            versionado y despliegue de forma controlada.
+          </p>
+          <h3>16.4 Versiones legales</h3>
+          <ol>
+            <li>Aprobar el nuevo contenido con las áreas competentes.</li>
+            <li>Actualizar las constantes de dominio.</li>
+            <li>Actualizar los literales equivalentes en <code>firestore.rules</code>.</li>
+            <li>Actualizar contenido, pruebas y documentación.</li>
+            <li>Planificar cómo detectar cuentas sin la evidencia nueva.</li>
+          </ol>
+          <p>
+            El sistema actual no notifica automáticamente una versión legal nueva ni bloquea
+            módulos por aceptación desactualizada.
+          </p>
+          <h3>16.5 Operación de acceso</h3>
+          <p>
+            Revise administradores, cuentas pendientes/deshabilitadas y funcionamiento de claims.
+            Ante revocación urgente, confirme la desactivación del perfil, la sincronización y la
+            revocación de tokens.
+          </p>
+        </section>
+
+        <section class="chapter" id="respaldos">
+          <span class="chapter-kicker">Capítulo 17</span>
+          <h2>17. Respaldos y recuperación</h2>
+          <p>
+            No se encontró una interfaz, script o procedimiento automatizado y versionado de respaldo
+            y restauración dentro del alcance auditado. Tampoco debe deducirse una política de
+            conservación por la disponibilidad de Firebase.
+          </p>
+          <div class="callout danger">
+            <strong>Procedimiento pendiente</strong>
+            Antes de una operación productiva, la organización debe definir y probar frecuencia,
+            destino, cifrado, retención, permisos, exportación de Firestore/Storage, tiempo objetivo
+            de recuperación y responsables. Este manual no inventa esa política.
+          </div>
+          <h3>17.1 Preparación mínima</h3>
+          <ul>
+            <li>Identificar si la cuenta Firebase dispone de capacidades de recuperación configuradas.</li>
+            <li>Separar backups de la cuenta de trabajo y limitar acceso.</li>
+            <li>Documentar cómo recuperar tanto Firestore como objetos Storage y sus relaciones.</li>
+            <li>Probar restauraciones periódicas en un proyecto aislado.</li>
+            <li>Conservar evidencia de pruebas sin datos personales innecesarios.</li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="problemas">
+          <span class="chapter-kicker">Capítulo 18</span>
+          <h2>18. Resolución de problemas frecuentes</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Síntoma</th><th>Diagnóstico probable</th><th>Acción</th></tr></thead>
+              <tbody>
+                <tr><td><code>npm ci</code> falla</td><td>Versión de Node o npm incompatible.</td><td>Usar Node 22.22.3+ / 24.15.0+ y npm 11.19.1.</td></tr>
+                <tr><td>Firestore Emulator no inicia</td><td>Java ausente o inferior.</td><td>Instalar/verificar Java 21+ y puertos libres.</td></tr>
+                <tr><td>Bootstrap no encuentra <code>tsc</code></td><td>Faltan dependencias de Functions.</td><td><code>npm --prefix functions install</code>.</td></tr>
+                <tr><td>Usuario no existe al bootstrap</td><td>Cuenta no registrada.</td><td>Registrar o suministrar credencial permitida para creación.</td></tr>
+                <tr><td>Ya existe administrador inicial</td><td>Bloqueo idempotente de bootstrap.</td><td>Usar el panel admin existente; no eludir <code>system_config</code>.</td></tr>
+                <tr><td><code>permission-denied</code> al listar</td><td>Claims desactualizados o reglas antiguas.</td><td>Verificar despliegue, estado, rol, claims y Functions.</td></tr>
+                <tr><td>Cuenta aprobada no entra a módulos</td><td>Rol <code>user</code> o claims sin refrescar.</td><td>Revisar perfil y ejecutar sincronización autorizada.</td></tr>
+                <tr><td>404 al recargar una ruta</td><td>Falta rewrite SPA en Hosting.</td><td>Comprobar <code>firebase.json</code> y despliegue vigente.</td></tr>
+                <tr><td>Reset de contraseña no llega</td><td>Dominio/plantilla/usuario o restricciones de enumeración.</td><td>Verificar Console, correo y proveedor.</td></tr>
+                <tr><td>Carga de documento falla</td><td>Tamaño, formato, Storage no habilitado o permisos.</td><td>Validar tamaño, tipo, emulador/reglas y estado del servicio.</td></tr>
+                <tr><td>Puerto ocupado</td><td>Otro proceso usa el puerto del emulador.</td><td>Identificar el proceso, detenerlo de forma controlada o ajustar configuración.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="chapter" id="pendientes">
+          <span class="chapter-kicker">Capítulo 19</span>
+          <h2>19. Discrepancias y aspectos pendientes de verificar</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tema</th><th>Hallazgo de implementación</th><th>Tratamiento</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Roles</td>
+                  <td>La documentación arquitectónica menciona <code>volunteer</code> o <code>authorized_staff</code> como roles preliminares, pero el control real de rutas usa <code>admin</code> y <code>user</code>.</td>
+                  <td>No se otorgan permisos asumidos a tipos reservados.</td>
+                </tr>
+                <tr>
+                  <td>Colecciones</td>
+                  <td><code>donors</code> y <code>requests</code> están implementados y protegidos, aunque un resumen antiguo puede omitirlos.</td>
+                  <td>Ambos se documentan por el código actual.</td>
+                </tr>
+                <tr>
+                  <td>Persistencia de módulos</td>
+                  <td>El README indica persistencia en iteración; los componentes auditados usan servicios persistentes de Firestore, Storage y filtros locales.</td>
+                  <td>Se documenta la persistencia observada, no el estado narrativo abstracto.</td>
+                </tr>
+                <tr>
+                  <td>Reportes</td>
+                  <td>La implementación permite filtros y exportaciones concretas, aunque fórmulas institucionales siguen pendientes de validación.</td>
+                  <td>Se describen los controles existentes sin certificar indicadores.</td>
+                </tr>
+                <tr>
+                  <td>Storage</td>
+                  <td>La interfaz acepta formatos conocidos; las reglas auditadas verifican tamaño, pero no un MIME permitido equivalente.</td>
+                  <td>Pendiente de endurecimiento antes de asumir clasificación por tipo.</td>
+                </tr>
+                <tr>
+                  <td>Funciones</td>
+                  <td>El código de Functions existe, pero el repositorio no prueba su despliegue.</td>
+                  <td>Verificar Console y comportamiento al publicar.</td>
+                </tr>
+                <tr>
+                  <td>Respaldos</td>
+                  <td>No hay política ni automatización versionada.</td>
+                  <td>Pendiente institucional/técnico.</td>
+                </tr>
+                <tr>
+                  <td>Datos legales</td>
+                  <td>La política conserva marcadores de contacto, conservación y controles pendientes.</td>
+                  <td>No completar con datos no verificados.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>19.1 Configuración que solo puede verificarse en Firebase/Google Cloud</h3>
+          <ul>
+            <li>Proyecto y recursos activos.</li>
+            <li>Proveedor Email/Password y acción de recuperación.</li>
+            <li>Dominios autorizados y restricción de API key.</li>
+            <li>Reglas actualmente desplegadas.</li>
+            <li>Cloud Functions y reclamaciones sincronizadas.</li>
+            <li>Plan de facturación, cuotas, auditoría de plataforma y respaldo.</li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="capturas">
+          <span class="chapter-kicker">Capítulo 20</span>
+          <h2>20. Registro para incorporación de capturas</h2>
+          <p>
+            Los espacios reservados están destinados a capturas sin credenciales, correos reales ni
+            datos de producción. Para sustituirlos, conserve <code>figure</code> y
+            <code>figcaption</code>; reemplace el contenido de <code>.screenshot-area</code> por la
+            imagen.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Uso</th><th>Requisito de la captura</th></tr></thead>
+              <tbody>
+                <tr><td>TECH-CAP-01</td><td>Solución general</td><td>Entorno de demostración con datos ficticios.</td></tr>
+                <tr><td>TECH-CAP-02</td><td>Arquitectura</td><td>Estructura del código o diagrama aprobado.</td></tr>
+                <tr><td>TECH-CAP-03</td><td>Emuladores</td><td>Servicios activos, sin datos ni tokens reales.</td></tr>
+                <tr><td>TECH-CAP-04</td><td>Despliegue</td><td>Salida limpia con secretos o URLs sensibles ocultos.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <pre>&lt;div class="screenshot-area"&gt;
+  &lt;img src="../../ruta/tecnico-capturas/TECH-CAP-03.png"
+       alt="Interfaz de Firebase Emulator Suite en ejecución"&gt;
+&lt;/div&gt;</pre>
+        </section>
+
+        <footer class="document-footer">
+          Manual técnico · Sistema de Gestión Integral · Fundación Regalando Sonrisas
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
