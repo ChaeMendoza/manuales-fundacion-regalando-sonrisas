@@ -19,14 +19,16 @@ manuales/
 
 El sitio se publica con el flujo `.github/workflows/pages.yml` en cada push a `main`.
 
-1. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Haga push a `main` (o ejecute el flujo manualmente desde **Actions**).
+1. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Se requieren permisos de administrador para cambiar esta configuración.
+2. Haga push a `main` o, después de configurar Pages, ejecute **Desplegar en GitHub Pages** desde **Actions → Run workflow**.
 3. URL resultante:
    - Inicio: `https://chaemendoza.github.io/manuales-fundacion-regalando-sonrisas/`
    - Usuario: `.../usuario/`
    - Técnico: `.../tecnico/`
 
 Las rutas son relativas, por lo que funcionan bajo el subdirectorio del repositorio. Si agrega imágenes, guárdelas en `capturas/` (se publica automáticamente) y use `../capturas/...` desde los manuales.
+
+Si el flujo falla en `Configure GitHub Pages` con `Not Found`, compruebe que Pages esté habilitado y que la fuente sea **GitHub Actions**, y vuelva a ejecutar el flujo. Una publicación anterior puede seguir visible aunque una ejecución haya fallado. Si el error persiste, revise los permisos del repositorio y las restricciones del plan u organización. No es necesario añadir un token personal para este flujo.
 
 ## Cómo abrirlos
 
