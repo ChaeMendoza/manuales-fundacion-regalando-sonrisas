@@ -15,6 +15,19 @@ manuales/
 └── README.md
 ```
 
+## Despliegue en GitHub Pages
+
+El sitio se publica con el flujo `.github/workflows/pages.yml` en cada push a `main`.
+
+1. En el repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Haga push a `main` (o ejecute el flujo manualmente desde **Actions**).
+3. URL resultante:
+   - Inicio: `https://chaemendoza.github.io/manuales-fundacion-regalando-sonrisas/`
+   - Usuario: `.../usuario/`
+   - Técnico: `.../tecnico/`
+
+Las rutas son relativas, por lo que funcionan bajo el subdirectorio del repositorio. Si agrega imágenes, guárdelas en `capturas/` (se publica automáticamente) y use `../capturas/...` desde los manuales.
+
 ## Cómo abrirlos
 
 Abra directamente uno de los archivos siguientes en un navegador moderno:
