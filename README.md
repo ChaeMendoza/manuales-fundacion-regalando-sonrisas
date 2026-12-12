@@ -37,7 +37,7 @@ Abra directamente uno de los archivos siguientes en un navegador moderno:
 - `usuario/index.html`: guía de uso para cuentas aprobadas y administradores.
 - `tecnico/index.html`: arquitectura, configuración, despliegue, seguridad y mantenimiento.
 
-Ambos manuales incluyen navegación interna, diseño adaptable e instrucciones de impresión. Para exportar a PDF, utilice la opción **Imprimir / Guardar como PDF** del navegador; los estilos de impresión ocultan la barra lateral y ajustan el formato A4.
+Ambos manuales incluyen navegación interna, diseño adaptable e instrucciones de impresión. Seleccione **Exportar a PDF** en la portada del manual y, en el diálogo del navegador, elija **Guardar como PDF**. El documento está preparado en A4, oculta la navegación lateral al imprimir y ajusta las capturas para conservar sus proporciones. Para mantener los colores y fondos, active la opción de imprimir fondos si el navegador la ofrece.
 
 ## Alcance documentado
 
@@ -82,28 +82,26 @@ La redacción se basó primero en el código y después se contrastó con `docs/
 - Datos institucionales o legales pendientes en los textos públicos.
 - Fórmulas oficiales e interpretación institucional de los indicadores.
 
-## Incorporación posterior de capturas
+## Capturas
 
-Cada captura prevista tiene un identificador (`USER-CAP-##` o `TECH-CAP-##`) y una descripción. Para reemplazar un marcador:
+Las capturas `USER-CAP-01` a `USER-CAP-15` están incorporadas junto a sus procedimientos en
+`usuario/index.html`; sus imágenes están en `usuario/img/`. Las capturas técnicas pendientes
+pueden añadirse en `tecnico/img/` y enlazarse desde el espacio correspondiente de `tecnico/index.html`.
+Mantenga el identificador en la leyenda y agregue un texto `alt` descriptivo.
 
-1. Guarde la imagen en una carpeta elegida dentro de `manuales/`, si se desea versionarla.
-2. Localice el identificador en el HTML.
-3. Reemplace el contenido de `<div class="screenshot-area">` por una etiqueta `<img>`.
-4. Ajuste `src` de acuerdo con la ubicación y escriba un `alt` descriptivo.
-5. Cambie la leyenda para indicar que la captura fue incorporada.
-6. Compruebe la lectura, contraste, anchura e impresión.
-7. No use datos personales reales; anonimice identificadores, contactos, direcciones y valores.
-
-Ejemplo:
+Ejemplo para una captura técnica:
 
 ```html
 <div class="screenshot-area">
   <img
-    src="../../capturas/USER-CAP-05.png"
-    alt="Panel de control con indicadores del entorno de demostración"
+    src="img/TECH-CAP-01.png"
+    alt="Vista general del sistema en el entorno de demostración"
   />
 </div>
 ```
+
+Compruebe lectura, contraste, anchura e impresión. No use datos personales reales; anonimice
+identificadores, contactos, direcciones y valores antes de agregar una captura.
 
 ## Validación documental
 

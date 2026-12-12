@@ -48,6 +48,14 @@
 
       <main class="manual" id="contenido">
         <header class="cover" id="portada">
+          <button
+            class="print-button"
+            type="button"
+            aria-label="Abrir opciones para imprimir o guardar el manual como PDF"
+            onclick="window.print()"
+          >
+            Exportar a PDF
+          </button>
           <div class="cover-content">
             <span class="eyebrow">Manual técnico</span>
             <h1>Sistema de Gestión Integral</h1>
@@ -873,10 +881,6 @@ npm run admin:bootstrap</pre>
               </tbody>
             </table>
           </div>
-          <pre>&lt;div class="screenshot-area"&gt;
-  &lt;img src="../../ruta/tecnico-capturas/TECH-CAP-03.png"
-       alt="Interfaz de Firebase Emulator Suite en ejecución"&gt;
-&lt;/div&gt;</pre>
         </section>
 
         <footer class="document-footer">
