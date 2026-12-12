@@ -85,11 +85,9 @@ La redacción se basó primero en el código y después se contrastó con `docs/
 ## Capturas
 
 Las capturas `USER-CAP-01` a `USER-CAP-15` están incorporadas junto a sus procedimientos en
-`usuario/index.html`; sus imágenes están en `usuario/img/`. Las capturas técnicas `TECH-CAP-01`
-a `TECH-CAP-03` están incorporadas en `tecnico/index.html` y sus imágenes están en `tecnico/img/`.
-`TECH-CAP-04` sigue pendiente; cuando esté disponible, agréguela en `tecnico/img/` y enlácela
-desde el espacio correspondiente en el manual. Mantenga el identificador en la leyenda y agregue
-un texto `alt` descriptivo.
+`usuario/index.html`; sus imágenes están en `usuario/img/`. Las capturas técnicas `TECH-CAP-01` a `TECH-CAP-04` están incorporadas en `tecnico/index.html` y
+sus imágenes están en `tecnico/img/`. Mantenga el identificador en la leyenda y agregue un texto
+`alt` descriptivo.
 
 Ejemplo para una captura técnica:
 
